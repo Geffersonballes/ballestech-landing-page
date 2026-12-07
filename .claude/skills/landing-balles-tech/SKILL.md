@@ -136,6 +136,7 @@ Página separada em `ia/index.html` (endereço `ballestech.com.br/ia/`), para o 
 - **Celulares 3D no topo** com gravações reais dos painéis do dono (`ia/demo-achadinhos.mp4` = painel Achadinhos da Lay; `ia/demo-anuncios.mp4` = painel Balles Sale), em loop e sem som, como GIF. Giram com o mouse ou o dedo. Os trechos foram cortados para não mostrar notificações do celular nem IDs de conta de anúncio; ao trocar os vídeos, confira isso de novo.
 - **Seções**: topo com celulares → Automações (CRM, painel, automações com IA) → Painéis funcionando (os dois painéis explicados) → Infoprodutos → Como funciona (3 passos) → chamada final → rodapé.
 - Contato: WhatsApp `5565996401269` (constante `CONFIG`) e `acessos@ballestech.com.br`. Sem clientes, números ou preços inventados: só entram se o dono informar.
+- **Onde está no ar** (dono, 07/12): enquanto o domínio principal não tem hospedagem, a página `/ia/` é publicada sozinha em **https://ia.ballestech.com.br** pelo GitHub Pages, com a automação `.github/workflows/pages-ia.yml` (publica só `ia/` + logo e favicon a cada push na `main`). DNS: registro CNAME `ia` → `geffersonballes.github.io.` na Hostinger. Quando o plano Premium entrar, a `/ia/` passa a sair também em `ballestech.com.br/ia/`.
 - No celular, os chips e o botão "Ver os painéis" do topo ficam escondidos para os celulares 3D aparecerem logo.
 
 ## Registro de decisões
@@ -167,3 +168,4 @@ Página separada em `ia/index.html` (endereço `ballestech.com.br/ia/`), para o 
 | 2026-11-23 | Dono aprovou tarifa R$ 1,19, +300 projetos realizados, retorno de 1,5 a 2,4 anos e WhatsApp (65) 99640-1269; passaram para a `main`. |
 | 2026-12-07 | Criada a página `/ia/` (automações com IA, CRM, painel de métricas e infoprodutos); dono pediu versão interativa e imersiva com elementos 3D e os vídeos dos painéis como GIF. |
 | 2026-12-07 | Dono pediu a página `/ia/` com o mesmo fundo e identidade da Balles Tech: voltou ao fundo claro e às cores da marca; ficaram os elementos 3D, os celulares com os vídeos e a inclinação dos cards. |
+| 2026-12-07 | Dono aprovou e mandou publicar a `/ia/`; sem hospedagem no domínio, escolheu publicá-la em `ia.ballestech.com.br` pelo GitHub Pages (só os arquivos da página). |
