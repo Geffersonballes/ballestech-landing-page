@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balles Tech | Automações com IA e infoprodutos para empresas</title>
+<meta name="description" content="CRM, painel de métricas e automações com inteligência artificial para empresas, feitos pela Balles Tech. E infoprodutos para você usar IA no seu negócio.">
+<meta name="theme-color" content="#F6F9FE">
+<link rel="canonical" href="https://ballestech.com.br/ia/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Balles Tech | Automações com IA para empresas">
+<meta property="og:description" content="CRM, painel de métricas e automações com IA, feitos e usados na nossa própria empresa.">
+<meta property="og:url" content="https://ballestech.com.br/ia/">
+<meta property="og:image" content="https://ballestech.com.br/ia/demo-anuncios.webp">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante, direto, de quem usa o que vende
+   IDEA: uma rede de automações viva (nós e conexões) com os painéis reais flutuando dentro dela
+   PICTURE: dois celulares em 3D rodando gravações reais dos painéis, inclinando com o mouse/dedo
+   COLOUR/TYPE: identidade Balles Tech (fundo claro, azul-marinho, azul da logo, amarelo-sol só na ação); Sora + Inter
+   LAYOUT: topo imersivo, depois automações, painéis, infoprodutos, como funciona e chamada final */
+:root{
+  --bg:#F6F9FE; --bg-2:#EAF1FB; --card:rgba(255,255,255,.82); --line:rgba(0,41,125,.10); --line-2:rgba(0,41,125,.20);
+  --ink:#0B1A36; --muted:#4A5B78; --dim:#6B7A93; --navy:#00297D; --navy-2:#061A45;
+  --blue:#008CEF; --blue-2:#0062C9; --volt:#FFC21A; --volt-ink:#1A1300;
+  --f-title:'Sora',system-ui,sans-serif; --f-text:'Inter',system-ui,sans-serif;
+  --r-md:20px; --r-lg:28px; --r-pill:999px; --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-text);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--f-title);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--blue-2)}
+h2{font-size:clamp(28px,4.2vw,44px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--blue-2)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.lead{font-size:17px;color:var(--muted);max-width:58ch}
+section{padding:clamp(64px,9vw,110px) 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head h2{margin:12px 0}
+
+/* Fundo 3D */
+#bg3d{position:fixed;inset:0;z-index:-2;width:100%;height:100%;display:block}
+.bg-fallback{position:fixed;inset:0;z-index:-3;background:radial-gradient(70% 60% at 85% 5%,rgba(0,140,239,.12),transparent 60%),radial-gradient(60% 50% at 5% 95%,rgba(255,194,26,.10),transparent 60%),var(--bg)}
+.veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(246,249,254,0) 0%,rgba(246,249,254,.35) 60%,rgba(246,249,254,.6) 100%)}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-volt{background:var(--volt);color:var(--volt-ink);box-shadow:0 12px 34px -10px rgba(255,194,26,.7)}
+.btn-volt:hover{transform:translateY(-2px);background:#FFCD3F}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--navy);transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(246,249,254,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo img{height:36px;width:auto}
+.nav{display:none;gap:26px}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--navy)}
+.hdr .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(min-width:960px){.nav{display:flex}}
+@media(max-width:420px){.hdr .btn span{display:none}.hdr .btn{width:46px;padding:0}}
+
+/* Hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1fr 1.05fr}}
+.hero h1{font-size:clamp(36px,6vw,64px);margin:16px 0 18px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 14px;font-size:14px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+
+/* Celulares 3D */
+.stage{position:relative;height:clamp(440px,62vw,620px);perspective:1400px;touch-action:pan-y}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.phone{position:absolute;top:50%;width:clamp(178px,22vw,262px);aspect-ratio:384/788;border-radius:34px;padding:9px;background:linear-gradient(150deg,#2a3550,#0b1226 40%,#1b2540);box-shadow:0 40px 70px -30px rgba(0,41,125,.55),0 0 0 1px rgba(255,255,255,.08) inset,0 0 50px -14px rgba(0,140,239,.45);transform-style:preserve-3d}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:26px;background:#000}
+.phone::after{content:"";position:absolute;inset:9px;border-radius:26px;background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%);pointer-events:none}
+.phone.a{left:6%;transform:translate3d(0,-50%,-60px) rotateY(18deg) rotateZ(-4deg);animation:floatA 7s ease-in-out infinite}
+.phone.b{right:6%;transform:translate3d(0,-46%,40px) rotateY(-16deg) rotateZ(3deg);animation:floatB 8s ease-in-out infinite;box-shadow:0 40px 70px -30px rgba(0,41,125,.55),0 0 0 1px rgba(255,255,255,.08) inset,0 0 50px -14px rgba(255,194,26,.45)}
+@keyframes floatA{50%{transform:translate3d(0,-53%,-60px) rotateY(14deg) rotateZ(-3deg)}}
+@keyframes floatB{50%{transform:translate3d(0,-42%,40px) rotateY(-12deg) rotateZ(2deg)}}
+.label3d{position:absolute;z-index:2;font-size:13px;font-weight:600;padding:8px 12px;border-radius:12px;background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:0 12px 28px -14px rgba(0,41,125,.45);white-space:nowrap;transform:translateZ(90px)}
+.label3d i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#2BD67B;box-shadow:0 0 10px #2BD67B;font-style:normal}
+.label3d.l1{left:0;top:12%}
+.label3d.l2{right:0;bottom:10%}
+.stage-note{text-align:center;color:var(--dim);font-size:13px;margin-top:6px}
+@media(max-width:600px){.chips{display:none}.hero .actions .btn-ghost{display:none}.phone.a{left:2%}.phone.b{right:2%}.label3d{font-size:12px}}
+
+/* Cards com inclinação */
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tilt{perspective:900px}
+.card{position:relative;height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:26px;box-shadow:0 14px 34px -24px rgba(0,41,125,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:10px;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s;overflow:hidden}
+.card:hover{border-color:var(--line-2)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(0,140,239,.10),transparent 60%);pointer-events:none;opacity:0;transition:opacity .2s}
+.card:hover::before{opacity:1}
+.card>*{transform:translateZ(24px)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--blue-2);background:var(--bg-2);border:1px solid var(--line)}
+.ic svg{width:24px;height:24px}
+.card h3{font-size:20px}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.card li::before{content:"→ ";color:var(--blue-2);font-weight:600}
+.card .link{margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy);text-decoration:none;font-size:15px}
+.card .link:hover{text-decoration:underline}
+.card.gold{background:var(--navy-2);border-color:transparent}.card.gold h3{color:#fff}.card.gold p{color:#C9D6EE}.card.gold .link{color:var(--volt)}.card.gold .ic{color:var(--volt);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
+
+/* Painéis em destaque */
+.show{display:grid;gap:30px;align-items:center}
+@media(min-width:900px){.show{grid-template-columns:1fr 1fr}}
+.show .pair{display:flex;gap:18px;justify-content:center;perspective:1200px}
+.show .phone{position:relative;top:auto;left:auto;right:auto;width:min(44%,240px);animation:none;transform:rotateY(10deg)}
+.show .phone+.phone{transform:rotateY(-10deg) translateY(30px)}
+.feat{list-style:none;display:grid;gap:12px;margin-top:20px}
+.feat li{display:flex;gap:12px;color:var(--muted)}
+.feat svg{flex:none;width:22px;height:22px;color:var(--blue-2);margin-top:2px}
+.feat b{color:var(--ink);font-weight:600}
+
+/* Passos */
+.steps{display:grid;gap:14px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px;box-shadow:0 12px 30px -24px rgba(0,41,125,.4)}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--f-title);font-weight:700;margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:15px}
+
+/* CTA */
+.cta{text-align:center}
+.cta .box{border-radius:var(--r-lg);padding:clamp(34px,6vw,64px) 20px;background:var(--navy-2);color:#fff;box-shadow:0 30px 60px -30px rgba(0,41,125,.6)}
+.cta h2{max-width:20ch;margin:0 auto 14px;color:#fff}
+.cta h2 em{color:var(--volt)}
+.cta p{color:#C9D6EE;max-width:52ch;margin:0 auto 26px}
+.cta .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+
+footer{color:#9FB1D1;font-size:14px;padding:30px 0 96px;background:var(--navy-2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+footer a{color:#fff;text-decoration:none}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.5)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.phone.a,.phone.b{animation:none}.reveal{opacity:1;transform:none;transition:none}.rig,.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg-fallback" aria-hidden="true"></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../img/logo-colorida.webp" alt="Balles Tech" width="152" height="38"></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#automacoes">Automações</a>
+      <a href="#paineis">Painéis</a>
+      <a href="#infoprodutos">Infoprodutos</a>
+      <a href="#como">Como funciona</a>
+    </nav>
+    <a class="btn btn-volt wa" href="#" data-msg="Olá! Vim pela página de automações com IA e quero conversar."><svg><use href="#wa"/></svg><span>Falar no WhatsApp</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="tag">Balles Tech · Tecnologia e IA</span>
+      <h1>Sua empresa trabalhando <em>no automático</em>, com IA.</h1>
+      <p class="lead">Criamos CRM, painéis de métricas e automações com inteligência artificial para empresas. Tudo nasceu para a nossa própria operação, e roda aqui dentro todos os dias.</p>
+      <div class="actions">
+        <a class="btn btn-volt wa" href="#" data-msg="Olá! Quero uma automação com IA para a minha empresa."><svg><use href="#wa"/></svg>Quero automatizar minha empresa</a>
+        <a class="btn btn-ghost" href="#paineis">Ver os painéis funcionando</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>CRM</b> próprio</span>
+        <span class="chip"><b>Painéis</b> que se atualizam sozinhos</span>
+        <span class="chip"><b>Robôs</b> rodando 24 h</span>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="stage">
+        <div class="rig" id="rig">
+          <div class="phone a"><video src="demo-achadinhos.mp4" poster="demo-achadinhos.webp" autoplay muted loop playsinline preload="metadata" aria-label="Gravação do painel de métricas Achadinhos da Lay"></video></div>
+          <div class="phone b"><video src="demo-anuncios.mp4" poster="demo-anuncios.webp" autoplay muted loop playsinline preload="metadata" aria-label="Gravação do painel de anúncios Balles Sale"></video></div>
+          <span class="label3d l1"><i></i>Robô ligado</span>
+          <span class="label3d l2">Atualiza sozinho</span>
+        </div>
+      </div>
+      <p class="stage-note">Gravações reais de dois painéis que usamos todos os dias. Mexa o mouse ou o dedo para girar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="automacoes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Automações para empresas</span>
+      <h2>O trabalho repetitivo <em>sai da sua mesa</em>.</h2>
+      <p class="lead">Montamos a ferramenta em cima do jeito que a sua empresa já trabalha.</p>
+    </div>
+    <div class="grid g3">
+      <div class="tilt reveal"><article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/></svg></div>
+        <h3>CRM</h3>
+        <p>Cada contato, proposta e retorno num lugar só, para nenhum cliente ficar esquecido.</p>
+        <ul><li>Funil de vendas</li><li>Lembretes de retorno</li><li>Histórico de cada cliente</li></ul>
+        <a class="link wa" href="#" data-msg="Olá! Quero saber mais sobre o CRM.">Quero o CRM →</a>
+      </article></div>
+      <div class="tilt reveal"><article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+        <h3>Painel de métricas</h3>
+        <p>Os números que importam numa tela só, atualizados sozinhos, no celular ou no computador.</p>
+        <ul><li>Vendas, gasto e retorno</li><li>Funil do anúncio até a venda</li><li>O que fazer hoje, em lista</li></ul>
+        <a class="link wa" href="#" data-msg="Olá! Quero um painel de métricas para a minha empresa.">Quero o painel →</a>
+      </article></div>
+      <div class="tilt reveal"><article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3>Automações com IA</h3>
+        <p>Tarefas que tomam horas da equipe passam a rodar sozinhas.</p>
+        <ul><li>Robôs de WhatsApp e ofertas</li><li>Relatórios automáticos</li><li>Conteúdo e vídeos com IA</li></ul>
+        <a class="link wa" href="#" data-msg="Olá! Tenho uma tarefa que quero automatizar com IA.">Contar minha tarefa →</a>
+      </article></div>
+    </div>
+  </div>
+</section>
+
+<section id="paineis">
+  <div class="wrap show">
+    <div class="reveal">
+      <span class="tag">Painéis funcionando</span>
+      <h2>Feito e usado <em>aqui dentro</em>.</h2>
+      <p class="lead">Estes são dois painéis nossos, gravados no celular. É o mesmo tipo de ferramenta que montamos para a sua empresa.</p>
+      <ul class="feat">
+        <li><svg><use href="#check"/></svg><span><b>Achadinhos da Lay:</b> acompanha o robô que posta ofertas no grupo, os pedidos, a comissão e a saúde do robô.</span></li>
+        <li><svg><use href="#check"/></svg><span><b>Balles Sale:</b> junta gasto com anúncios, vendas, CPA e ROAS, e mostra o funil de cada anúncio até a compra.</span></li>
+        <li><svg><use href="#check"/></svg><span>Os dois dizem <b>o que fazer hoje</b>, em vez de só mostrar números.</span></li>
+      </ul>
+    </div>
+    <div class="pair reveal">
+      <div class="phone"><video src="demo-anuncios.mp4" poster="demo-anuncios.webp" autoplay muted loop playsinline preload="none" aria-label="Painel de anúncios Balles Sale"></video></div>
+      <div class="phone"><video src="demo-achadinhos.mp4" poster="demo-achadinhos.webp" autoplay muted loop playsinline preload="none" aria-label="Painel Achadinhos da Lay"></video></div>
+    </div>
+  </div>
+</section>
+
+<section id="infoprodutos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Infoprodutos com IA</span>
+      <h2>Aprenda a usar IA <em>no seu negócio</em>.</h2>
+      <p class="lead">Materiais práticos, feitos a partir do que já testamos na nossa empresa, para você aplicar sem precisar ser técnico.</p>
+    </div>
+    <div class="grid g2">
+      <div class="tilt reveal"><article class="card gold">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7M8 11h5"/></svg></div>
+        <h3>Guias e materiais</h3>
+        <p>Passo a passo para colocar a IA para trabalhar em vendas, atendimento e conteúdo.</p>
+        <a class="link wa" href="#" data-msg="Olá! Quero conhecer os infoprodutos de IA.">Quero conhecer →</a>
+      </article></div>
+      <div class="tilt reveal"><article class="card gold">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg></div>
+        <h3>Conteúdo em vídeo</h3>
+        <p>Mostramos, peça por peça, como montamos as nossas automações com IA.</p>
+        <a class="link wa" href="#" data-msg="Olá! Vim pelos vídeos e quero saber dos infoprodutos.">Quero saber mais →</a>
+      </article></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Como funciona</span>
+      <h2>Da conversa ao robô <em>rodando</em>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Conversa</h3><p>Você conta o que toma tempo na sua empresa.</p></div>
+      <div class="step reveal"><h3>Proposta</h3><p>Mostramos o que dá para automatizar e quanto custa.</p></div>
+      <div class="step reveal"><h3>No ar</h3><p>Montamos, testamos com você e deixamos rodando.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="box reveal">
+      <h2>Menos tarefa repetida, <em>mais tempo para vender</em>.</h2>
+      <p>Conte qual tarefa você quer tirar da sua rotina. A gente responde com o que dá para automatizar.</p>
+      <div class="actions">
+        <a class="btn btn-volt wa" href="#" data-msg="Olá! Quero conversar sobre automação com IA para a minha empresa."><svg><use href="#wa"/></svg>Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:acessos@ballestech.com.br">acessos@ballestech.com.br</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">Balles Tech</strong> · CNPJ 57.165.092/0001-87 · Sapezal – MT</div>
+    <div><a href="mailto:acessos@ballestech.com.br">acessos@ballestech.com.br</a> · <a class="wa" href="#" data-msg="Olá! Vim pela página de automações com IA.">(65) 99640-1269</a> · <a href="../">Energia solar</a></div>
+  </div>
+</footer>
+
+<a class="wa-float wa" href="#" aria-label="Falar no WhatsApp" data-msg="Olá! Vim pela página de automações com IA."><svg><use href="#wa"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const CONFIG = { whatsapp: '5565996401269' };
+document.querySelectorAll('a.wa').forEach(a => {
+  a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(a.dataset.msg || 'Olá!');
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Aparecer ao rolar */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Vídeos só tocam quando aparecem na tela */
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+}), { threshold: .2 });
+document.querySelectorAll('video').forEach(v => vio.observe(v));
+
+/* Celulares giram com o mouse ou o dedo */
+const stage = document.getElementById('stage'), rig = document.getElementById('rig');
+let mouseX = 0, mouseY = 0;
+const tiltStage = (x, y) => {
+  const r = stage.getBoundingClientRect();
+  const nx = (x - r.left) / r.width - .5, ny = (y - r.top) / r.height - .5;
+  rig.style.transform = `rotateY(${nx * 22}deg) rotateX(${-ny * 14}deg)`;
+};
+if (!reduce) {
+  stage.addEventListener('pointermove', e => tiltStage(e.clientX, e.clientY));
+  stage.addEventListener('pointerleave', () => { rig.style.transform = ''; });
+}
+
+/* Cards inclinam com o mouse */
+if (!reduce && matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateY(${(nx - .5) * 10}deg) rotateX(${-(ny - .5) * 10}deg)`;
+      c.style.setProperty('--mx', nx * 100 + '%'); c.style.setProperty('--my', ny * 100 + '%');
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+}
+
+/* Fundo 3D: rede de automações */
+window.addEventListener('pointermove', e => { mouseX = e.clientX / innerWidth - .5; mouseY = e.clientY / innerHeight - .5; });
+const canvas = document.getElementById('bg3d');
+if (window.THREE) {
+  const T = window.THREE;
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(55, 1, .1, 100);
+  camera.position.z = 16;
+
+  const group = new T.Group(); scene.add(group);
+  const mobile = innerWidth < 700, N = mobile ? 70 : 130, R = 9;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const u = Math.random(), v = Math.random(), th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
+    const r = R * (.55 + Math.random() * .45);
+    pts.push(new T.Vector3(r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)));
+  }
+  const nodeGeo = new T.BufferGeometry().setFromPoints(pts);
+  const cols = new Float32Array(N * 3), cB = new T.Color('#0062C9'), cY = new T.Color('#FFC21A');
+  pts.forEach((p, i) => { const c = i % 9 === 0 ? cY : cB; cols.set([c.r, c.g, c.b], i * 3); });
+  nodeGeo.setAttribute('color', new T.BufferAttribute(cols, 3));
+  group.add(new T.Points(nodeGeo, new T.PointsMaterial({ size: .14, vertexColors: true, transparent: true, opacity: .55 })));
+
+  const seg = [];
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) if (pts[i].distanceTo(pts[j]) < 3.1) seg.push(pts[i], pts[j]);
+  group.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(seg), new T.LineBasicMaterial({ color: 0x0062C9, transparent: true, opacity: .10 })));
+
+  /* Pulsos de dados correndo pelas conexões */
+  const P = mobile ? 14 : 28, pulses = [], pGeo = new T.BufferGeometry(), pPos = new Float32Array(P * 3);
+  pGeo.setAttribute('position', new T.BufferAttribute(pPos, 3));
+  for (let k = 0; k < P; k++) pulses.push({ s: (Math.random() * (seg.length / 2)) | 0, t: Math.random(), v: .004 + Math.random() * .008 });
+  group.add(new T.Points(pGeo, new T.PointsMaterial({ size: .24, color: 0xF5A800, transparent: true, opacity: .85 })));
+
+  const core = new T.Mesh(new T.IcosahedronGeometry(2.2, 1), new T.MeshBasicMaterial({ color: 0x008CEF, wireframe: true, transparent: true, opacity: .18 }));
+  group.add(core);
+
+  const resize = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); group.position.x = w > 960 ? 4 : 0; };
+  const ro = new ResizeObserver(resize); ro.observe(document.documentElement); resize();
+
+  let running = true;
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) tick(); });
+  const tick = () => {
+    if (!running) return;
+    const sy = scrollY / Math.max(1, document.body.scrollHeight - innerHeight);
+    group.rotation.y += reduce ? 0 : .0016;
+    group.rotation.x = sy * 1.4 + mouseY * .3;
+    camera.position.x += (mouseX * 3 - camera.position.x) * .04;
+    camera.position.y += (-mouseY * 2 - camera.position.y) * .04;
+    camera.lookAt(group.position);
+    core.rotation.x += .004; core.rotation.y -= .006;
+    if (!reduce) pulses.forEach((p, k) => {
+      p.t += p.v; if (p.t > 1) { p.t = 0; p.s = (Math.random() * (seg.length / 2)) | 0; }
+      const a = seg[p.s * 2], b = seg[p.s * 2 + 1];
+      if (a) pPos.set([a.x + (b.x - a.x) * p.t, a.y + (b.y - a.y) * p.t, a.z + (b.z - a.z) * p.t], k * 3);
+    });
+    pGeo.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  };
+  tick();
+} else {
+  canvas.style.display = 'none';
+}
+}
+</script>
+</body>
+</html>

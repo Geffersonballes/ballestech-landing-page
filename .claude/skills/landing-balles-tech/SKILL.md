@@ -128,6 +128,16 @@ Regras de orquestração estão no `CLAUDE.md` da raiz.
 
 Para uma página focada (ex.: produtor rural, bateria contra queda de luz): copie `assets/template.html` e `assets/img/`, mantenha visual, simulador e diagrama, pré-selecione o tipo no simulador (e a bateria, se for o tema), troque título, fotos e `data-msg` ("Vim pela página de energia rural") e corte o que não serve ao tema.
 
+## Página /ia/ (automações com IA e infoprodutos)
+
+Página separada em `ia/index.html` (endereço `ballestech.com.br/ia/`), para o lado de tecnologia da Balles Tech: CRM, painel de métricas, automações com IA e infoprodutos. Também é o site usado nas inscrições em programas de crédito de IA.
+
+- **Mesma identidade visual da página principal** (dono, 07/12): fundo claro `#F6F9FE`, texto `#0B1A36`, azul-marinho `#00297D`/`#061A45` nos cartões de infoprodutos, na chamada final e no rodapé, azul de texto `#0062C9` nos destaques, amarelo-sol só nos botões, logo colorida. Por cima disso, elementos 3D: fundo com Three.js (r128, cdnjs) desenhando uma rede de nós e conexões em azul bem suave com pulsos amarelos, que gira com o mouse e a rolagem; cards que inclinam com o mouse.
+- **Celulares 3D no topo** com gravações reais dos painéis do dono (`ia/demo-achadinhos.mp4` = painel Achadinhos da Lay; `ia/demo-anuncios.mp4` = painel Balles Sale), em loop e sem som, como GIF. Giram com o mouse ou o dedo. Os trechos foram cortados para não mostrar notificações do celular nem IDs de conta de anúncio; ao trocar os vídeos, confira isso de novo.
+- **Seções**: topo com celulares → Automações (CRM, painel, automações com IA) → Painéis funcionando (os dois painéis explicados) → Infoprodutos → Como funciona (3 passos) → chamada final → rodapé.
+- Contato: WhatsApp `5565996401269` (constante `CONFIG`) e `acessos@ballestech.com.br`. Sem clientes, números ou preços inventados: só entram se o dono informar.
+- No celular, os chips e o botão "Ver os painéis" do topo ficam escondidos para os celulares 3D aparecerem logo.
+
 ## Registro de decisões
 
 | Data | Decisão |
@@ -155,3 +165,5 @@ Para uma página focada (ex.: produtor rural, bateria contra queda de luz): copi
 | 2026-11-23 | Retorno médio confirmado pelo dono: 1,5 a 2,4 anos (topo e FAQ; antes 3 a 5 anos). Diagrama mantido como está, mesmo gerando mais que o consumo num dia de sol (créditos sobrando): decisão do dono. |
 | 2026-11-23 | WhatsApp corrigido para (65) 99640-1269 (`5565996401269`): o número antigo da página estava sem o 9 do celular. |
 | 2026-11-23 | Dono aprovou tarifa R$ 1,19, +300 projetos realizados, retorno de 1,5 a 2,4 anos e WhatsApp (65) 99640-1269; passaram para a `main`. |
+| 2026-12-07 | Criada a página `/ia/` (automações com IA, CRM, painel de métricas e infoprodutos); dono pediu versão interativa e imersiva com elementos 3D e os vídeos dos painéis como GIF. |
+| 2026-12-07 | Dono pediu a página `/ia/` com o mesmo fundo e identidade da Balles Tech: voltou ao fundo claro e às cores da marca; ficaram os elementos 3D, os celulares com os vídeos e a inclinação dos cards. |
