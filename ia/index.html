@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balles Tech | Automações com IA e infoprodutos para empresas</title>
+<meta name="description" content="CRM, painel de métricas e automações com inteligência artificial para empresas, feitos pela Balles Tech. E infoprodutos para você usar IA no seu negócio.">
+<meta name="theme-color" content="#F6F9FE">
+<link rel="canonical" href="https://ballestech.com.br/ia/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Balles Tech | Automações com IA para empresas">
+<meta property="og:description" content="CRM, painel de métricas e automações com IA, feitos e usados na nossa própria empresa.">
+<meta property="og:url" content="https://ballestech.com.br/ia/">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F9FE; --bg-2:#EAF1FB; --card:#FFFFFF; --line:rgba(0,41,125,.10); --line-2:rgba(0,41,125,.18);
+  --navy:#00297D; --navy-2:#061A45; --accent-text:#0062C9; --blue:#008CEF;
+  --ink:#0B1A36; --muted:#4A5B78;
+  --volt:#FFC21A; --volt-ink:#1A1300;
+  --f-title:'Sora',system-ui,sans-serif; --f-text:'Inter',system-ui,sans-serif;
+  --r-md:18px; --r-lg:26px; --r-pill:999px; --wrap:1120px; --pad-sec:64px;
+}
+@media(min-width:900px){:root{--pad-sec:96px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-text);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--f-title);line-height:1.1;letter-spacing:-.025em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--accent-text)}
+h2{font-size:clamp(28px,4.4vw,42px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.lead{font-size:17px;color:var(--muted);max-width:60ch}
+section{padding:var(--pad-sec) 0;position:relative}
+.alt{background:var(--bg-2)}
+.sec-head{max-width:700px;margin-bottom:34px}
+.sec-head h2{margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r-pill);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-volt{background:var(--volt);color:var(--volt-ink);box-shadow:0 10px 28px -8px rgba(245,168,0,.6)}
+.btn-volt:hover{transform:translateY(-2px);background:#FFCD3F}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--navy);transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(246,249,254,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo img{height:38px;width:auto}
+.hdr .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:420px){.hdr .btn span{display:none}.hdr .btn{width:46px;padding:0}}
+
+/* Faixas de luz */
+.beams{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.beams svg{position:absolute;width:140%;height:100%;left:-20%;top:0}
+.beam{fill:none;stroke-linecap:round}
+.beam.b1{stroke:var(--volt);stroke-width:2.2;stroke-dasharray:240 1400;animation:flow 7s linear infinite;opacity:.85}
+.beam.b2{stroke:var(--blue);stroke-width:1.6;stroke-dasharray:200 1400;animation:flow 10s linear infinite -4s;opacity:.7}
+.beam.base{stroke:rgba(0,98,201,.10);stroke-width:1}
+@keyframes flow{from{stroke-dashoffset:1640}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none}}
+
+/* Hero */
+.hero{padding:56px 0 64px;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,6vw,60px);margin:16px 0 18px;max-width:17ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 14px;font-size:14px;color:var(--muted);font-weight:500}
+.chip b{color:var(--ink)}
+
+/* Cards */
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid.g2{grid-template-columns:1fr 1fr}.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px;box-shadow:0 12px 30px -22px rgba(0,41,125,.35);display:flex;flex-direction:column;gap:10px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--bg-2);display:grid;place-items:center;color:var(--accent-text)}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:20px}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.card li::before{content:"→ ";color:var(--accent-text);font-weight:600}
+.card .link{margin-top:auto;padding-top:8px;font-weight:600;color:var(--navy);text-decoration:none;font-size:15px}
+.card .link:hover{text-decoration:underline}
+.card.dark{background:var(--navy-2);color:#fff;border-color:transparent}
+.card.dark p,.card.dark li{color:#C9D6EE}
+.card.dark .ic{background:rgba(255,255,255,.08);color:var(--volt)}
+.card.dark .link{color:var(--volt)}
+
+/* Passos */
+.steps{counter-reset:s;display:grid;gap:14px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:20px 22px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--f-title);font-weight:700;margin-bottom:10px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:15px}
+
+/* Prova própria */
+.own{display:grid;gap:20px;align-items:center}
+@media(min-width:860px){.own{grid-template-columns:1.1fr .9fr}}
+.own ul{list-style:none;display:grid;gap:10px;margin-top:18px}
+.own li{display:flex;gap:10px;color:var(--muted)}
+.own li svg{flex:none;width:22px;height:22px;color:var(--accent-text);margin-top:2px}
+
+/* CTA final */
+.cta{background:var(--navy-2);color:#fff;text-align:center;overflow:hidden}
+.cta .wrap{position:relative;z-index:1}
+.cta h2{color:#fff;max-width:20ch;margin:0 auto 14px}
+.cta h2 em{color:var(--volt)}
+.cta p{color:#C9D6EE;max-width:52ch;margin:0 auto 26px}
+.cta .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+
+footer{background:#04122F;color:#9FB1D1;font-size:14px;padding:30px 0 90px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between}
+footer a{color:#fff;text-decoration:none}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../img/logo-colorida.webp" alt="Balles Tech" width="152" height="38"></a>
+    <a class="btn btn-volt wa" href="#" data-msg="Olá! Vim pela página de automações com IA e quero conversar."><svg><use href="#wa"/></svg><span>Falar no WhatsApp</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="beams" aria-hidden="true">
+    <svg viewBox="0 0 1400 600" preserveAspectRatio="none">
+      <path class="beam base" d="M0 420 C 300 300, 600 520, 900 380 S 1300 260, 1400 320"/>
+      <path class="beam b1" d="M0 420 C 300 300, 600 520, 900 380 S 1300 260, 1400 320"/>
+      <path class="beam base" d="M0 500 C 350 430, 700 600, 1000 470 S 1300 420, 1400 450"/>
+      <path class="beam b2" d="M0 500 C 350 430, 700 600, 1000 470 S 1300 420, 1400 450"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">Balles Tech · Tecnologia e IA</span>
+    <h1>Sua empresa trabalhando <em>no automático</em>, com IA.</h1>
+    <p class="lead">Criamos CRM, painel de métricas e automações com inteligência artificial para empresas. Tudo nasceu para resolver a nossa própria operação, e hoje roda todo dia aqui dentro.</p>
+    <div class="actions">
+      <a class="btn btn-volt wa" href="#" data-msg="Olá! Quero uma automação com IA para a minha empresa."><svg><use href="#wa"/></svg>Quero automatizar minha empresa</a>
+      <a class="btn btn-ghost" href="#infoprodutos">Ver infoprodutos</a>
+    </div>
+    <div class="proof">
+      <span class="chip"><b>CRM</b> próprio</span>
+      <span class="chip"><b>Painel</b> de métricas</span>
+      <span class="chip"><b>Vídeos</b> feitos com IA todo dia</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="automacoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Automações para empresas</span>
+      <h2>O trabalho repetitivo <em>sai da sua mesa</em>.</h2>
+      <p class="lead">Montamos a ferramenta em cima do jeito que a sua empresa já trabalha.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/></svg></div>
+        <h3>CRM</h3>
+        <p>Cada contato, proposta e retorno num lugar só, para nenhum cliente ficar esquecido.</p>
+        <ul><li>Funil de vendas</li><li>Lembretes de retorno</li><li>Histórico de cada cliente</li></ul>
+        <a class="link wa" href="#" data-msg="Olá! Quero saber mais sobre o CRM.">Quero o CRM →</a>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+        <h3>Painel de métricas</h3>
+        <p>Os números que importam numa tela só, atualizados sozinhos.</p>
+        <ul><li>Vendas e resultados</li><li>Redes sociais e anúncios</li><li>Visão do dia, da semana e do mês</li></ul>
+        <a class="link wa" href="#" data-msg="Olá! Quero saber mais sobre o painel de métricas.">Quero o painel →</a>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3>Automações com IA</h3>
+        <p>Tarefas que tomam horas da equipe passam a rodar sozinhas.</p>
+        <ul><li>Relatórios automáticos</li><li>Conteúdo e vídeos com IA</li><li>Integração entre os sistemas que você já usa</li></ul>
+        <a class="link wa" href="#" data-msg="Olá! Tenho uma tarefa que quero automatizar com IA.">Contar minha tarefa →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="infoprodutos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Infoprodutos com IA</span>
+      <h2>Aprenda a usar IA <em>no seu negócio</em>.</h2>
+      <p class="lead">Materiais práticos, feitos a partir do que já testamos na nossa empresa, para você aplicar sem precisar ser técnico.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card dark">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7M8 11h5"/></svg></div>
+        <h3>Guias e materiais</h3>
+        <p>Passo a passo para colocar a IA para trabalhar em vendas, atendimento e conteúdo.</p>
+        <a class="link wa" href="#" data-msg="Olá! Quero conhecer os infoprodutos de IA.">Quero conhecer →</a>
+      </article>
+      <article class="card dark">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg></div>
+        <h3>Conteúdo em vídeo</h3>
+        <p>Mostramos, peça por peça, como montamos as nossas automações com IA.</p>
+        <a class="link wa" href="#" data-msg="Olá! Vim pelos vídeos e quero saber dos infoprodutos.">Quero saber mais →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap own">
+    <div>
+      <span class="eyebrow">Feito e usado aqui dentro</span>
+      <h2>A gente usa <em>antes de vender</em>.</h2>
+      <p class="lead">A Balles Tech também é uma empresa de energia solar. As nossas ferramentas foram criadas para a nossa operação, e só depois viraram serviço.</p>
+      <ul>
+        <li><svg><use href="#check"/></svg>O CRM e o painel acompanham as nossas vendas e os nossos números.</li>
+        <li><svg><use href="#check"/></svg>Uma automação com IA produz e agenda os nossos vídeos nas redes todos os dias.</li>
+        <li><svg><use href="#check"/></svg>Você fala direto com quem desenvolve.</li>
+      </ul>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Conversa</h3><p>Você conta o que toma tempo na sua empresa.</p></div>
+      <div class="step"><h3>Proposta</h3><p>Mostramos o que dá para automatizar e quanto custa.</p></div>
+      <div class="step"><h3>No ar</h3><p>Montamos, testamos com você e deixamos rodando.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="beams" aria-hidden="true">
+    <svg viewBox="0 0 1400 400" preserveAspectRatio="none">
+      <path class="beam b1" d="M0 320 C 300 220, 600 380, 900 260 S 1300 180, 1400 220"/>
+      <path class="beam b2" d="M0 360 C 350 300, 700 420, 1000 330 S 1300 300, 1400 320"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h2>Menos tarefa repetida, <em>mais tempo para vender</em>.</h2>
+    <p>Conte qual tarefa você quer tirar da sua rotina. A gente responde com o que dá para automatizar.</p>
+    <div class="actions">
+      <a class="btn btn-volt wa" href="#" data-msg="Olá! Quero conversar sobre automação com IA para a minha empresa."><svg><use href="#wa"/></svg>Falar no WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:acessos@ballestech.com.br">acessos@ballestech.com.br</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">Balles Tech</strong> · CNPJ 57.165.092/0001-87 · Sapezal – MT</div>
+    <div><a href="mailto:acessos@ballestech.com.br">acessos@ballestech.com.br</a> · <a class="wa" href="#" data-msg="Olá! Vim pela página de automações com IA.">(65) 9640-1269</a> · <a href="../">Energia solar</a></div>
+  </div>
+</footer>
+
+<a class="wa-float wa" href="#" aria-label="Falar no WhatsApp" data-msg="Olá! Vim pela página de automações com IA."><svg><use href="#wa"/></svg></a>
+
+<script>
+const CONFIG = { whatsapp: '556596401269' };
+document.querySelectorAll('a.wa').forEach(a => {
+  a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(a.dataset.msg || 'Olá!');
+  a.target = '_blank'; a.rel = 'noopener';
+});
+</script>
+</body>
+</html>
