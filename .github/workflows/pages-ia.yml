@@ -1,0 +1,37 @@
+# Publica SÓ a página /ia/ em https://ia.ballestech.com.br (GitHub Pages).
+# Nada do resto do repositório (CLAUDE.md, skill, página de energia solar) vai para o Pages.
+name: Publicar página IA
+on:
+  push:
+    branches: [main]
+    paths: ["ia/**", "img/logo-colorida.webp", "img/favicon.png", ".github/workflows/pages-ia.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar o site
+        run: |
+          mkdir -p site/img
+          cp ia/index.html ia/*.mp4 ia/*.webp site/
+          cp img/logo-colorida.webp img/favicon.png site/img/
+          sed -i 's#\.\./img/#img/#g; s#href="\.\./"#href="https://ballestech.com.br/"#g; s#https://ballestech.com.br/ia/#https://ia.ballestech.com.br/#g' site/index.html
+          echo "ia.ballestech.com.br" > site/CNAME
+          ls -la site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
