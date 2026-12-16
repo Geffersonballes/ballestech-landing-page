@@ -63,7 +63,7 @@ O amarelo **nunca** vai em texto sobre fundo claro (contraste ruim) e não é es
 5. **Serviços** (`#servicos`): 6 blocos (Residencial, Comercial, Rural, Industrial, Com bateria, Manutenção).
 6. **Projetos** (`#projetos`): carrossel com 6 fotos reais.
 7. **Dúvidas** (`#duvidas`): 4 perguntas.
-8. **Chamada final**: "Pare de pagar caro na *conta de luz*" + "Enviar minha conta de luz".
+8. **Chamada final**: "Pare de pagar caro na *conta de luz*" + "Enviar minha conta de luz". Logo abaixo, um cartão branco "Ainda pesquisando?" com o botão secundário (contorno, não amarelo) "Baixe grátis o PDF" do **Kit Troca de Conta** (isca grátis), que baixa `kit/Kit-Troca-de-Conta_Balles-Tech.pdf` e registra o evento `kit_download` (dataLayer e `fbq trackCustom KitDownload`). O WhatsApp continua sendo o botão principal.
 9. Rodapé (contato, endereço) + WhatsApp flutuante.
 
 A página deve continuar **curta**: ~5.300 px de altura no celular (375 px). Acima de ~6.500 px, avise o dono antes.
@@ -169,3 +169,4 @@ Página separada em `ia/index.html` (endereço `ballestech.com.br/ia/`), para o 
 | 2026-12-07 | Criada a página `/ia/` (automações com IA, CRM, painel de métricas e infoprodutos); dono pediu versão interativa e imersiva com elementos 3D e os vídeos dos painéis como GIF. |
 | 2026-12-07 | Dono pediu a página `/ia/` com o mesmo fundo e identidade da Balles Tech: voltou ao fundo claro e às cores da marca; ficaram os elementos 3D, os celulares com os vídeos e a inclinação dos cards. |
 | 2026-12-07 | Dono aprovou e mandou publicar a `/ia/`; sem hospedagem no domínio, escolheu publicá-la em `ia.ballestech.com.br` pelo GitHub Pages (só os arquivos da página). |
+| 2026-12-16 | Dono pediu o botão de download do Kit Troca de Conta (isca grátis) no fim da landing: cartão "Ainda pesquisando?" abaixo da chamada final, botão secundário, PDF em `kit/`. Página no celular foi para ~6.460 px. |

@@ -199,6 +199,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .final{text-align:center;overflow:hidden;isolation:isolate}
 .final h2{max-width:16ch;margin:0 auto 14px}
 .final p{color:var(--muted);max-width:50ch;margin:0 auto 30px;font-size:17px}
+.kit{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:560px;margin:40px auto 0;padding:24px 22px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px -22px rgba(0,41,125,.35)}
+.kit .kit-tag{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.final .kit p{margin:0;font-size:15.5px}
+.kit p strong{color:var(--ink)}
+.kit .btn{width:100%;max-width:320px}
 
 /* Footer */
 .ftr{background:var(--navy-2);color:#B9C7DE;padding:48px 0 26px;font-size:14.5px}
@@ -562,6 +567,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <h2 class="rv">Pare de pagar caro na <em>conta de luz</em></h2>
       <p class="rv" style="--d:80ms">Mande a foto da sua conta no WhatsApp e receba uma análise gratuita, sem compromisso.</p>
       <a class="btn btn-volt rv js-wa" style="--d:160ms" href="#" data-msg="Olá! Quero uma análise gratuita da minha conta de luz. Vou enviar a foto da conta."><svg><use href="#i-wa"/></svg>Enviar minha conta de luz</a>
+      <div class="kit rv" style="--d:220ms">
+        <span class="kit-tag">Ainda pesquisando?</span>
+        <p><strong>Baixe grátis o Kit Troca de Conta.</strong> Veja por que a sua conta subiu, como a Lei 14.300 funciona e como comparar orçamentos sem cair no mais barato.</p>
+        <a class="btn btn-ghost" href="kit/Kit-Troca-de-Conta_Balles-Tech.pdf" download data-evt="kit_download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Baixe grátis o PDF</a>
+      </div>
     </div>
   </section>
 </main>
@@ -612,6 +622,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 document.querySelectorAll('.js-wa').forEach(a => { a.href = waLink(a.dataset.msg || 'Olá! Vim pelo site da Balles Tech.'); a.target = '_blank'; a.rel = 'noopener'; });
+document.querySelectorAll('[data-evt="kit_download"]').forEach(a => a.addEventListener('click', () => { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'kit_download'}); if (window.fbq) fbq('trackCustom', 'KitDownload'); }));
 
 const hdr = $('hdr');
 const onScroll = () => hdr.classList.toggle('solid', scrollY > 24);
