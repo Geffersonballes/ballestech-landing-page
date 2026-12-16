@@ -29,7 +29,7 @@
   --amber:#FFB020;
   --f-title:'Sora',system-ui,sans-serif; --f-text:'Inter',system-ui,sans-serif;
   --r-sm:12px; --r-md:18px; --r-lg:26px; --r-pill:999px;
-  --pad-sec:64px; --wrap:1160px; --ease:cubic-bezier(.2,.7,.2,1);
+  --pad-sec:52px; --wrap:1160px; --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media(min-width:900px){:root{--pad-sec:104px}}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -205,6 +205,29 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .kit p strong{color:var(--ink)}
 .kit .btn{width:100%;max-width:320px}
 
+/* Celular: seções compactas (página curta) */
+@media(max-width:719px){
+  .steps{gap:0;border:1px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:2px 16px}
+  .step{border:0;border-radius:0;background:none;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+  .step:last-child{border-bottom:0}
+  .step h3{font-size:16px;margin-bottom:2px}
+  .step p{font-size:14px}
+  .svc{gap:8px}
+  .svc a{flex-direction:row;align-items:center;gap:10px;padding:12px 14px}
+  .svc svg{width:22px;height:22px;margin:0;flex:none}
+  .svc h3{font-size:15px}
+  .svc p{display:none}
+  #como-funciona .sec-head,#servicos .sec-head,#duvidas .sec-head,#projetos .sec-head{margin-bottom:22px}
+  .faq summary{padding:16px 0}
+  .ftr{padding:36px 0 22px}
+  .ftr-grid{gap:20px}
+  .ftr-grid>div:first-child p{display:none}
+  .ftr .logo img{height:40px;margin-bottom:0}
+  .ftr-bottom{margin-top:24px}
+  .final .kit{margin-top:28px}
+  .final p{margin-bottom:24px}
+}
+
 /* Footer */
 .ftr{background:var(--navy-2);color:#B9C7DE;padding:48px 0 26px;font-size:14.5px}
 .ftr-grid{display:grid;gap:28px}
@@ -295,9 +318,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     <a href="#topo" class="logo" aria-label="Balles Tech – início"><img src="img/logo-colorida.webp" alt="Balles Tech" width="52" height="40"></a>
     <nav class="nav" aria-label="Principal">
       <a href="#simulador">Simulador</a>
+      <a href="#projetos">Projetos</a>
       <a href="#energia">Veja funcionando</a>
       <a href="#servicos">Serviços</a>
-      <a href="#projetos">Projetos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-volt js-wa" href="#" data-msg="Olá! Vim pelo site da Balles Tech e gostaria de um orçamento de energia solar."><svg><use href="#i-wa"/></svg><span>Pedir orçamento</span></a>
@@ -346,7 +369,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
             <div><b id="kwpOut">5,4 kWp</b><span>sistema</span></div>
             <div><b id="panelsOut">10</b><span>painéis</span></div>
           </div>
-          <a class="btn btn-volt" id="simCta" href="#"><svg><use href="#i-wa"/></svg>Quero minha proposta</a>
+          <a class="btn btn-volt" id="simCta" href="#estudo">Quero meu estudo grátis<svg><use href="#i-arrow"/></svg></a>
           <p class="disclaimer">Estimativa com a irradiação média de MT e a Lei 14.300. O valor exato sai na visita técnica, gratuita e sem compromisso.</p>
         </div>
       </div>
@@ -370,6 +393,30 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         <div class="lf-body" id="lfBody" aria-live="polite"></div>
         <div class="lf-hp" aria-hidden="true"><label>Não preencha <input type="text" id="lfHp" tabindex="-1" autocomplete="off"></label></div>
         <noscript><p class="lf-note">Para receber o estudo, fale com a gente pelo WhatsApp: (65) 99640-1269.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Projetos entregues</span>
+        <h2>Obras reais, <em>feitas pela nossa equipe</em></h2>
+      </div>
+      <div class="rail" id="rail" tabindex="0" aria-label="Fotos de projetos">
+        <figure><img src="img/projeto8.webp" alt="Usina solar em laje com vista da cidade" loading="lazy" width="812" height="666"></figure>
+        <figure><img src="img/projeto6.webp" alt="Painéis solares montados em solo em área rural" loading="lazy" width="375" height="310"></figure>
+        <figure><img src="img/projeto10.webp" alt="Sistema solar em telhado metálico" loading="lazy" width="795" height="767"></figure>
+        <figure><img src="img/projeto11.webp" alt="Sistema solar residencial em telhado de cerâmica" loading="lazy" width="857" height="789"></figure>
+        <figure><img src="img/projeto2.webp" alt="Fileiras de painéis em telhado de fibrocimento" loading="lazy" width="452" height="305"></figure>
+        <figure><img src="img/projeto7.webp" alt="Painéis solares em residência ao pôr do sol" loading="lazy" width="539" height="507"></figure>
+        <figure><img src="img/projeto9.webp" alt="Sistema solar instalado pela Balles Tech" loading="lazy" width="844" height="758"></figure>
+        <figure><img src="img/projeto1.webp" alt="Painéis solares instalados pela Balles Tech" loading="lazy" width="403" height="401"></figure>
+      </div>
+      <div class="rail-nav">
+        <button aria-label="Foto anterior" data-dir="-1"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+        <button aria-label="Próxima foto" data-dir="1"><svg><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </section>
@@ -517,28 +564,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     </div>
   </section>
 
-  <!-- PROJETOS -->
-  <section id="projetos" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <span class="eyebrow">Projetos entregues</span>
-        <h2>Obras reais, <em>feitas pela nossa equipe</em></h2>
-      </div>
-      <div class="rail" id="rail" tabindex="0" aria-label="Fotos de projetos">
-        <figure><img src="img/projeto8.webp" alt="Usina solar em laje com vista da cidade" loading="lazy" width="812" height="666"></figure>
-        <figure><img src="img/projeto6.webp" alt="Painéis solares montados em solo em área rural" loading="lazy" width="375" height="310"></figure>
-        <figure><img src="img/projeto10.webp" alt="Sistema solar em telhado metálico" loading="lazy" width="795" height="767"></figure>
-        <figure><img src="img/projeto11.webp" alt="Sistema solar residencial em telhado de cerâmica" loading="lazy" width="857" height="789"></figure>
-        <figure><img src="img/projeto2.webp" alt="Fileiras de painéis em telhado de fibrocimento" loading="lazy" width="452" height="305"></figure>
-        <figure><img src="img/projeto7.webp" alt="Painéis solares em residência ao pôr do sol" loading="lazy" width="539" height="507"></figure>
-      </div>
-      <div class="rail-nav">
-        <button aria-label="Foto anterior" data-dir="-1"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
-        <button aria-label="Próxima foto" data-dir="1"><svg><use href="#i-arrow"/></svg></button>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section id="duvidas" style="padding-top:0">
     <div class="wrap">
@@ -613,6 +638,12 @@ const CONFIG = {
   bateriaKwh: 10,             // capacidade usada no diagrama
   crmUrl: "https://n8n.ballestech.com.br/webhook/lead-landing",   // automação (n8n) que grava no CRM. Vazio = modo prévia, não envia
   cliente: "ballestech",      // nome do cliente na automação
+  kit: {                       // oferta de produto barato (Cakto) só na tela final do formulário, para frio / pesquisando / fora da região
+    url: "",                   // link do checkout. Vazio = a oferta NÃO aparece
+    nome: "",                  // ex.: "Kit Troca de Conta"
+    preco: "",                 // ex.: "R$ 29,90"
+    texto: ""                  // uma frase do que a pessoa leva (sem prometer conta zerada)
+  },
   pixelId: "",                 // ID do Pixel da Meta (vazio = não carrega)
   googleAds: {                 // Tag do Google Ads (id vazio = não carrega)
     id: "",                    // ex.: "AW-123456789"
@@ -659,12 +690,17 @@ function calc(){
   $('yearOut').textContent = brl(month * 12);
   $('kwpOut').textContent = nf(kwp) + ' kWp';
   $('panelsOut').textContent = Math.max(4, Math.ceil(kwp * 1000 / CONFIG.painelW));
-  $('simCta').href = waLink(`Olá! Fiz a simulação no site da Balles Tech. Imóvel: ${tipo}. Minha conta de luz é de ${brl(v)} por mês. Quero receber uma proposta.`);
   drawDay();
 }
 bill.addEventListener('input', calc);
 document.querySelectorAll('input[name=tipo]').forEach(r => r.addEventListener('change', calc));
-$('simCta').target = '_blank'; $('simCta').rel = 'noopener';
+/* Botão do simulador: leva ao formulário com a faixa da conta já respondida (o lead ganha código BT e UTM) */
+$('simCta').addEventListener('click', e => {
+  e.preventDefault();
+  if (window.btPreencher) window.btPreencher(+bill.value, document.querySelector('input[name=tipo]:checked').value);
+  medir('simulador_form');
+  const f = $('estudo'); if (f) f.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+});
 
 /* ---------- Diagrama: um dia de energia ---------- */
 const hour = $('hour'), hasBatt = $('hasBatt');
@@ -903,9 +939,11 @@ if (CONFIG.googleAds.id) {
     const box = el('div', 'lf-opts' + (d.two ? ' two' : ''));
     box.setAttribute('role', 'group'); box.setAttribute('aria-label', d.q);
     d.o.forEach(o => {
-      const b = el('button', 'lf-opt' + (ans[k] === o ? ' sel' : ''), o.t); b.type = 'button';
+      const sug = k === 'tipo' && !ans.tipo && ans.tipoSug === o.t;
+      const b = el('button', 'lf-opt' + (ans[k] === o || sug ? ' sel' : ''), o.t); b.type = 'button';
       b.addEventListener('click', () => {
         ans[k] = o;
+        if (k === 'conta') delete ans.contaValor;
         if (k === 'cidade') {
           flow = o.fora ? ['conta','resultado','contato','cidade','outra'] : ['conta','resultado','contato','cidade','tipo','imovel','prazo','pagamento','decide'];
           delete ans.outra;
@@ -920,10 +958,10 @@ if (CONFIG.googleAds.id) {
   }
 
   function telaResultado(){
-    const mes = ans.conta.v * CONFIG.economia, ano = mes * 12;
+    const mes = (ans.contaValor || ans.conta.v) * CONFIG.economia, ano = mes * 12;
     const r = el('div', 'lf-res');
     r.append(el('span', null, 'Com essa conta, a energia solar pode te economizar cerca de'));
-    r.append(el('b', null, brl(Math.round(ano / 100) * 100) + ' por ano'));
+    r.append(el('b', null, brl(ans.contaValor ? ano : Math.round(ano / 100) * 100) + ' por ano'));
     r.append(el('small', null, 'Estimativa, no mesmo cálculo do simulador. O valor exato sai na visita técnica, gratuita.'));
     body.append(titulo('Olha só o que a sua conta pode virar'), r);
     const b = el('button', 'btn btn-volt lf-go', 'Quero meu estudo grátis'); b.type = 'button';
@@ -995,7 +1033,7 @@ if (CONFIG.googleAds.id) {
 
     if (fora) {
       body.append(titulo(`Obrigado, ${nome}! Vamos verificar se conseguimos atender ${ans.outra} e te chamamos.`));
-      return;
+      kit(); return;
     }
     if (t === 'Frio') {
       body.append(titulo(`Pronto, ${nome}! Enquanto você pesquisa, veja projetos que fizemos na região.`));
@@ -1003,7 +1041,7 @@ if (CONFIG.googleAds.id) {
       ['projeto1','projeto4','projeto9'].forEach(n => { const i = document.createElement('img'); i.src = `img/${n}.webp`; i.alt = 'Instalação de energia solar feita pela Balles Tech'; i.loading = 'lazy'; g.append(i); });
       body.append(g);
       if (ans.conta && ans.conta.p === 0) body.append(compacto());
-      body.append(wa); return;
+      body.append(wa); kit(); return;
     }
     body.append(titulo(`Pronto, ${nome}! Seu estudo começa agora. Toque abaixo e mande a foto da sua última conta de luz.`));
     if (ans.conta && ans.conta.p === 0) body.append(compacto());
@@ -1013,10 +1051,35 @@ if (CONFIG.googleAds.id) {
     body.append(el('p', 'lf-fine', 'Próximos passos:'), ol);
   }
 
+  /* Oferta do kit: só aparece com CONFIG.kit.url preenchido. Nunca para Morno/Quente (quem chama esta função decide). */
+  function kit(){
+    const k = CONFIG.kit; if (!k || !k.url) return;
+    const u = new URL(k.url);
+    Object.entries(UTM).forEach(([n, v]) => { if (n.startsWith('utm_')) u.searchParams.set(n, v); });
+    u.searchParams.set('src', codigo);   // código BT-XXXX: a automação usa para achar o lead na compra
+    const box = el('div', 'kit');
+    box.append(el('span', 'kit-tag', 'Antes de investir'));
+    const p = el('p'); const st = el('strong', null, k.nome); p.append(st, (k.preco ? ' por ' + k.preco : '') + (k.texto ? '. ' + k.texto : ''));
+    const a = el('a', 'btn btn-ghost', 'Quero o ' + (k.nome || 'kit')); a.href = u.toString(); a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', () => medir('kit_click'));
+    box.append(p, a); body.append(box);
+  }
+
   function finalizar(){
     done = true; flow.push('fim'); pos = flow.length - 1;
     enviar('completa'); rastrear(); render();
   }
+
+  /* Vem do simulador: marca a faixa da conta e sugere o tipo de imóvel (o tipo ainda precisa de um toque) */
+  const TIPO_SIM = {Residencial:'Casa', Comercial:'Comércio ou empresa', Industrial:'Comércio ou empresa', Rural:'Propriedade rural'};
+  window.btPreencher = (valor, tipoSim) => {
+    if (done) return;
+    const limites = [200, 400, 700, 1000, 2000];
+    let i = limites.findIndex(l => valor <= l); if (i < 0) i = limites.length;
+    ans.conta = Q.conta.o[i]; ans.contaValor = valor;
+    ans.tipoSug = TIPO_SIM[tipoSim] || '';
+    pos = flow.indexOf('resultado'); render();
+  };
 
   back.addEventListener('click', () => { if (pos > 0 && !done) { pos--; render(); } });
   render(true);
