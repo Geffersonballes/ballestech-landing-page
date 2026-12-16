@@ -205,6 +205,22 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .kit p strong{color:var(--ink)}
 .kit .btn{width:100%;max-width:320px}
 
+/* Kit grátis (meio) e Indique e ganhe */
+.kit-sec{padding-bottom:0}
+.kit-sec .kit{max-width:640px}
+.ind-grid{display:grid;gap:20px}
+@media(min-width:900px){.ind-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+.ind{color:#F3F6FB;background:linear-gradient(170deg,#0A2A6B,#061A45);border-radius:28px;padding:24px 20px;box-shadow:0 30px 70px -28px rgba(0,41,125,.55)}
+@media(min-width:600px){.ind{padding:30px}}
+.ind .eyebrow{color:var(--volt)}
+.ind .btn{width:100%;margin-top:18px}
+.ind-qtd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 14px;font-size:14px;color:#B9C7DE}
+.ind-step{display:flex;align-items:center;gap:6px}
+.ind-step button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.ind-step output{min-width:30px;text-align:center;font-family:var(--f-title);font-weight:700;font-size:20px;color:#fff}
+.ind .res-main{border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+.ind .res-main b{font-family:var(--f-title);font-size:32px;color:var(--volt)}
+
 /* Celular: seções compactas (página curta) */
 @media(max-width:719px){
   .steps{gap:0;border:1px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:2px 16px}
@@ -530,6 +546,17 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     </div>
   </section>
 
+  <!-- KIT GRÁTIS (meio da página) -->
+  <section class="kit-sec" id="kit">
+    <div class="wrap">
+      <div class="kit rv" style="margin-top:0">
+        <span class="kit-tag">Ainda pesquisando?</span>
+        <p><strong>Receba grátis o Kit Troca de Conta</strong> no seu WhatsApp. Veja por que a sua conta subiu, como a Lei 14.300 funciona e como comparar orçamentos sem cair no mais barato.</p>
+        <a class="btn btn-ghost js-wa" href="#" data-evt="kit_download" data-msg="Olá! Vim pelo site da Balles Tech e quero receber o Kit Troca de Conta grátis."><svg><use href="#i-wa"/></svg>Quero o Kit grátis</a>
+      </div>
+    </div>
+  </section>
+
   <!-- COMO FUNCIONA -->
   <section id="como-funciona">
     <div class="wrap">
@@ -564,6 +591,34 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     </div>
   </section>
 
+  <!-- INDIQUE E GANHE -->
+  <section id="indique" style="padding-top:0">
+    <div class="wrap ind-grid">
+      <div class="sec-head rv" style="margin-bottom:0">
+        <span class="eyebrow">Indique e ganhe</span>
+        <h2>Indique um amigo e ganhe <em>5% da venda</em></h2>
+        <p class="lead">Conhece alguém que paga caro na conta de luz? Quando a venda dele for concluída, você recebe 5% do valor.</p>
+      </div>
+      <div class="ind rv" style="--d:80ms">
+        <div class="sim-top"><label for="indVal">Valor do sistema indicado</label><span class="eyebrow">Simulador</span></div>
+        <div class="bill-val" aria-live="polite"><small>R$</small><span id="indValOut">30.000</span></div>
+        <input type="range" id="indVal" min="10000" max="300000" step="1000" value="30000" aria-describedby="indHint">
+        <div class="range-ends" id="indHint"><span>R$ 10 mil</span><span>R$ 300 mil</span></div>
+        <div class="ind-qtd">
+          <span id="indQtdLbl">Indicações fechadas</span>
+          <div class="ind-step" role="group" aria-labelledby="indQtdLbl">
+            <button type="button" id="indMenos" aria-label="Menos uma indicação">−</button>
+            <output id="indQtd" aria-live="polite">1</output>
+            <button type="button" id="indMais" aria-label="Mais uma indicação">+</button>
+          </div>
+        </div>
+        <div class="res-main"><span>Você recebe</span><b id="indOut">R$ 1.500</b></div>
+        <a class="btn btn-volt js-wa" id="indCta" href="#" data-msg="Olá! Vim pelo site e quero indicar uma pessoa para a Balles Tech (indicação com 5% da venda)."><svg><use href="#i-wa"/></svg>Quero indicar alguém</a>
+        <p class="disclaimer">Exemplo de cálculo. A comissão é de 5% sobre o valor de cada venda concluída.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="duvidas" style="padding-top:0">
     <div class="wrap">
@@ -592,11 +647,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <h2 class="rv">Pare de pagar caro na <em>conta de luz</em></h2>
       <p class="rv" style="--d:80ms">Mande a foto da sua conta no WhatsApp e receba uma análise gratuita, sem compromisso.</p>
       <a class="btn btn-volt rv js-wa" style="--d:160ms" href="#" data-msg="Olá! Quero uma análise gratuita da minha conta de luz. Vou enviar a foto da conta."><svg><use href="#i-wa"/></svg>Enviar minha conta de luz</a>
-      <div class="kit rv" style="--d:220ms">
-        <span class="kit-tag">Ainda pesquisando?</span>
-        <p><strong>Receba grátis o Kit Troca de Conta</strong> no seu WhatsApp. Veja por que a sua conta subiu, como a Lei 14.300 funciona e como comparar orçamentos sem cair no mais barato.</p>
-        <a class="btn btn-ghost js-wa" href="#" data-evt="kit_download" data-msg="Olá! Vim pelo site da Balles Tech e quero receber o Kit Troca de Conta grátis."><svg><use href="#i-wa"/></svg>Quero o Kit grátis</a>
-      </div>
     </div>
   </section>
 </main>
@@ -639,10 +689,10 @@ const CONFIG = {
   crmUrl: "https://n8n.ballestech.com.br/webhook/lead-landing",   // automação (n8n) que grava no CRM. Vazio = modo prévia, não envia
   cliente: "ballestech",      // nome do cliente na automação
   kit: {                       // oferta de produto barato (Cakto) só na tela final do formulário, para frio / fora da área (fora de MT, exceto Vilhena)
-    url: "",                   // link do checkout. Vazio = a oferta NÃO aparece
-    nome: "",                  // ex.: "Kit Troca de Conta"
-    preco: "",                 // ex.: "R$ 29,90"
-    texto: ""                  // uma frase do que a pessoa leva (sem prometer conta zerada)
+    url: "https://pay.cakto.com.br/9i28w7s_1482106",   // checkout do "Guia Conta Leve Residência" na Cakto. Vazio = a oferta NÃO aparece
+    nome: "Guia Conta Leve",
+    preco: "R$ 27",
+    texto: "Aprenda a baixar a conta de luz em casa mesmo sem energia solar: os aparelhos que mais gastam, o ar-condicionado e o teste do medidor."
   },
   pixelId: "1775767847176255", // Pixel da Meta "[BALLES TECH ENERGIA SOLAR] - ATIVO" (vazio = não carrega)
   googleAds: {                 // Tag do Google Ads (id vazio = não carrega)
@@ -821,6 +871,25 @@ if (CONFIG.googleAds.id) {
   window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
   gtag('js', new Date()); gtag('config', CONFIG.googleAds.id);
 }
+
+/* ---------- Indique e ganhe: 5% da venda concluída ---------- */
+(function(){
+  const v = $('indVal'); if (!v) return;
+  const COMISSAO = 0.05;
+  let q = 1;
+  const upd = () => {
+    const val = +v.value;
+    v.style.setProperty('--p', (val - v.min) / (v.max - v.min) * 100 + '%');
+    $('indValOut').textContent = val.toLocaleString('pt-BR');
+    $('indQtd').textContent = q;
+    $('indOut').textContent = brl(val * COMISSAO * q);
+    $('indMenos').disabled = q <= 1; $('indMais').disabled = q >= 20;
+  };
+  v.addEventListener('input', upd);
+  $('indMenos').addEventListener('click', () => { if (q > 1) { q--; upd(); } });
+  $('indMais').addEventListener('click', () => { if (q < 20) { q++; upd(); } });
+  upd();
+})();
 
 /* ---------- Formulário de leads (estudo gratuito) ---------- */
 (function(){
@@ -1061,7 +1130,7 @@ if (CONFIG.googleAds.id) {
     const k = CONFIG.kit; if (!k || !k.url) return;
     const u = new URL(k.url);
     Object.entries(UTM).forEach(([n, v]) => { if (n.startsWith('utm_')) u.searchParams.set(n, v); });
-    u.searchParams.set('src', codigo);   // código BT-XXXX: a automação usa para achar o lead na compra
+    u.searchParams.set('callback', codigo);   // código BT-XXXX: o fluxo 5 (Cakto) procura o código no evento para achar o lead
     const box = el('div', 'kit');
     box.append(el('span', 'kit-tag', 'Antes de investir'));
     const p = el('p'); const st = el('strong', null, k.nome); p.append(st, (k.preco ? ' por ' + k.preco : '') + (k.texto ? '. ' + k.texto : ''));
