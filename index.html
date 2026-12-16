@@ -601,8 +601,8 @@ const CONFIG = {
   geracaoPorKwp: 125,         // kWh/mês por kWp em MT
   painelW: 580,
   bateriaKwh: 10,             // capacidade usada no diagrama
-  crmUrl: "",                 // URL do Web App do Apps Script (termina em /exec). Vazio = modo prévia, não envia
-  crmToken: "bt_d42242cf01b2988d",   // tem que ser igual ao TOKEN do Apps Script
+  crmUrl: "https://n8n.ballestech.com.br/webhook/lead-landing",   // automação (n8n) que grava no CRM. Vazio = modo prévia, não envia
+  cliente: "ballestech",      // nome do cliente na automação
   pixelId: ""                  // ID do Pixel da Meta (vazio = não carrega)
 };
 /* ===================================== */
@@ -785,6 +785,8 @@ if (CONFIG.pixelId) {
   let flow = ['conta','resultado','contato','cidade','tipo','imovel','prazo','pagamento','decide'];
   let pos = 0, seq = 0, done = false, t0 = Date.now();
   const id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+  /* Código do lead: vai no CRM e na mensagem do WhatsApp, para a automação reconhecer quem chamou */
+  const codigo = 'BT-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), n => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('');
 
   /* UTM / cliques de anúncio, guardados na sessão para sobreviver a recarregar */
   const UTM = (() => {
@@ -796,7 +798,7 @@ if (CONFIG.pixelId) {
     return s;
   })();
 
-  /* Temperatura: mesma regra do documento de perguntas (o Apps Script recalcula no servidor) */
+  /* Temperatura: mesma regra do documento de perguntas (a automação recalcula no servidor) */
   function pontos(){
     let p = 0;
     p += (ans.conta ? ans.conta.p : 0) + (ans.prazo ? ans.prazo.p : 0) + (ans.imovel ? ans.imovel.p : 0);
@@ -808,10 +810,10 @@ if (CONFIG.pixelId) {
     return p >= 5 ? 'Quente' : p >= 3 ? 'Morno' : 'Frio';
   }
 
-  /* Envio para a planilha CRM (Google Apps Script). Sem URL configurada, só registra no console (modo prévia). */
+  /* Envio para o CRM pela automação (n8n). Sem URL configurada, só registra no console (modo prévia). */
   function enviar(status){
     const p = {
-      token: CONFIG.crmToken, id, status, seq: ++seq, hp: $('lfHp').value, tempoSeg: Math.round((Date.now() - t0) / 1000),
+      cliente: CONFIG.cliente, codigo, id, status, seq: ++seq, hp: $('lfHp').value, tempoSeg: Math.round((Date.now() - t0) / 1000),
       ultima: flow[pos] || 'fim',
       nome: ans.nome || '', whatsapp: ans.fone || '',
       conta: ans.conta ? ans.conta.t : '', cidade: ans.cidade ? ans.cidade.t : '', outraCidade: ans.outra || '',
@@ -960,7 +962,7 @@ if (CONFIG.pixelId) {
 
   function telaFim(){
     const t = temperatura(), nome = ans.nome, fora = ans.cidade && ans.cidade.fora;
-    const msg = `Oi, sou ${nome}, de ${fora ? ans.outra : ans.cidade.t}. Quero o estudo de energia solar (${(ans.tipo ? ans.tipo.t : '').toLowerCase()}). Minha conta de luz por mês: ${ans.conta.t}. Vim pelo formulário do site e vou mandar a foto da última conta.`;
+    const msg = `Oi, sou ${nome}, de ${fora ? ans.outra : ans.cidade.t}. Quero o estudo de energia solar (${(ans.tipo ? ans.tipo.t : '').toLowerCase()}). Minha conta de luz por mês: ${ans.conta.t}. Vim pelo formulário do site e vou mandar a foto da última conta. Código: ${codigo}`;
     const wa = el('a', 'btn btn-volt lf-go'); wa.href = waLink(msg); wa.target = '_blank'; wa.rel = 'noopener';
     wa.innerHTML = '<svg><use href="#i-wa"/></svg>'; wa.append('Falar no WhatsApp');
     const compacto = () => el('p', 'lf-note', 'Para contas menores, temos sistemas compactos e parcelamento no cartão.');
