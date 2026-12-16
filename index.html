@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balles Tech | Energia Solar em Sapezal e região – MT</title>
-<meta name="description" content="Energia solar para casas, comércios, indústrias e propriedades rurais em Sapezal e região (MT). Simule sua economia e veja a energia funcionando na sua casa.">
+<title>Balles Tech | Energia Solar em Mato Grosso e Vilhena (RO)</title>
+<meta name="description" content="Energia solar para casas, comércios, indústrias e propriedades rurais em todo o Mato Grosso e em Vilhena (RO). Empresa de Sapezal. Simule sua economia e veja a energia funcionando na sua casa.">
 <meta name="theme-color" content="#F6F9FE">
 <link rel="canonical" href="https://ballestech.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Balles Tech | Energia Solar em Sapezal e região">
+<meta property="og:title" content="Balles Tech | Energia Solar em Mato Grosso e Vilhena (RO)">
 <meta property="og:description" content="Simule quanto você economiza com energia solar. Projeto, instalação e suporte do início ao fim.">
 <meta property="og:image" content="https://ballestech.com.br/img/projeto9.webp">
 <meta property="og:url" content="https://ballestech.com.br/">
@@ -341,7 +341,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     </div>
     <div class="wrap hero-grid">
       <div>
-        <span class="pill rv"><i></i>Energia solar em Sapezal e região – MT</span>
+        <span class="pill rv"><i></i>Energia solar em todo o Mato Grosso e Vilhena (RO)</span>
         <h1 class="rv" style="--d:80ms">Sua conta de luz pode cair <em>até 95%</em>.</h1>
         <p class="lead rv" style="--d:160ms">Projeto, homologação, instalação e suporte. Você só acompanha a economia chegar.</p>
         <div class="proof rv" style="--d:240ms">
@@ -606,7 +606,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     <div class="ftr-grid">
       <div>
         <a href="#topo" class="logo"><img src="img/logo-branca.webp" alt="Balles Tech" width="67" height="52" loading="lazy"></a>
-        <p>Energia solar para residências, comércios, indústrias e propriedades rurais em Sapezal e região.</p>
+        <p>Energia solar para residências, comércios, indústrias e propriedades rurais em todo o Mato Grosso e em Vilhena (RO).</p>
       </div>
       <div>
         <h4>Contato</h4>
@@ -638,7 +638,7 @@ const CONFIG = {
   bateriaKwh: 10,             // capacidade usada no diagrama
   crmUrl: "https://n8n.ballestech.com.br/webhook/lead-landing",   // automação (n8n) que grava no CRM. Vazio = modo prévia, não envia
   cliente: "ballestech",      // nome do cliente na automação
-  kit: {                       // oferta de produto barato (Cakto) só na tela final do formulário, para frio / pesquisando / fora da região
+  kit: {                       // oferta de produto barato (Cakto) só na tela final do formulário, para frio / fora da área (fora de MT, exceto Vilhena)
     url: "",                   // link do checkout. Vazio = a oferta NÃO aparece
     nome: "",                  // ex.: "Kit Troca de Conta"
     preco: "",                 // ex.: "R$ 29,90"
@@ -833,7 +833,9 @@ if (CONFIG.googleAds.id) {
       {t:'Até R$ 200', v:150, p:0}, {t:'R$ 200 a 400', v:300, p:1}, {t:'R$ 400 a 700', v:550, p:2},
       {t:'R$ 700 a 1.000', v:850, p:2}, {t:'R$ 1.000 a 2.000', v:1500, p:2}, {t:'Acima de R$ 2.000', v:2500, p:2}]},
     cidade: {q:'Em qual cidade seria a instalação?', two:true, o:[
-      {t:'Sapezal'}, {t:'Campo Novo do Parecis'}, {t:'Campos de Júlio'}, {t:'Tangará da Serra'}, {t:'Brasnorte'}, {t:'Comodoro'}, {t:'Outra cidade', fora:true}]},
+      {t:'Sapezal'}, {t:'Campo Novo do Parecis'}, {t:'Campos de Júlio'}, {t:'Tangará da Serra'}, {t:'Brasnorte'}, {t:'Comodoro'}, {t:'Vilhena (RO)'},
+      {t:'Outra cidade de MT', pede:true}, {t:'Outra cidade, fora de MT', pede:true, fora:true}]},
+    /* Área atendida (decisão do dono 16/12/2026): Mato Grosso inteiro + Vilhena (RO). "Outra cidade..." manda o nome digitado em outraCidade. */
     tipo: {q:'Onde seria a instalação?', o:[
       {t:'Casa'}, {t:'Comércio ou empresa'}, {t:'Propriedade rural'}, {t:'Já tenho energia solar e quero ampliar'}]},
     imovel: {q:'O imóvel é seu?', o:[
@@ -927,7 +929,7 @@ if (CONFIG.googleAds.id) {
   function avancar(){
     if (done) return;
     // fora da área: depois de dizer a cidade, encerra
-    if (flow[pos] === 'outra') { finalizar(); return; }
+    if (flow[pos] === 'outra' && ans.cidade && ans.cidade.fora) { finalizar(); return; }
     pos++;
     if (flow[pos] === undefined) { finalizar(); return; }
     render();
@@ -945,7 +947,9 @@ if (CONFIG.googleAds.id) {
         ans[k] = o;
         if (k === 'conta') delete ans.contaValor;
         if (k === 'cidade') {
-          flow = o.fora ? ['conta','resultado','contato','cidade','outra'] : ['conta','resultado','contato','cidade','tipo','imovel','prazo','pagamento','decide'];
+          flow = o.fora ? ['conta','resultado','contato','cidade','outra']
+               : o.pede ? ['conta','resultado','contato','cidade','outra','tipo','imovel','prazo','pagamento','decide']
+               : ['conta','resultado','contato','cidade','tipo','imovel','prazo','pagamento','decide'];
           delete ans.outra;
         }
         if (k !== 'conta') enviar('parcial');
@@ -1010,8 +1014,9 @@ if (CONFIG.googleAds.id) {
   }
 
   function telaOutra(){
-    body.append(titulo('Ainda não atendemos a sua cidade, mas podemos avaliar. Qual é?'));
-    const c = campo('Cidade e estado', 'text', 'Ex.: Nova Mutum, MT', 'address-level2');
+    const foraMT = ans.cidade && ans.cidade.fora;
+    body.append(titulo(foraMT ? 'Hoje atendemos Mato Grosso e Vilhena (RO), mas podemos avaliar. Qual é a sua cidade?' : 'Qual é a sua cidade?'));
+    const c = campo(foraMT ? 'Cidade e estado' : 'Cidade', 'text', foraMT ? 'Ex.: Cacoal, RO' : 'Ex.: Nova Mutum', 'address-level2');
     if (ans.outra) c.i.value = ans.outra;
     const b = el('button', 'btn btn-volt lf-go', 'Enviar'); b.type = 'button';
     const go = () => {
@@ -1026,7 +1031,7 @@ if (CONFIG.googleAds.id) {
 
   function telaFim(){
     const t = temperatura(), nome = ans.nome, fora = ans.cidade && ans.cidade.fora;
-    const msg = `Oi, sou ${nome}, de ${fora ? ans.outra : ans.cidade.t}. Quero o estudo de energia solar (${(ans.tipo ? ans.tipo.t : '').toLowerCase()}). Minha conta de luz por mês: ${ans.conta.t}. Vim pelo formulário do site e vou mandar a foto da última conta. Código: ${codigo}`;
+    const msg = `Oi, sou ${nome}, de ${ans.outra || ans.cidade.t}. Quero o estudo de energia solar (${(ans.tipo ? ans.tipo.t : '').toLowerCase()}). Minha conta de luz por mês: ${ans.conta.t}. Vim pelo formulário do site e vou mandar a foto da última conta. Código: ${codigo}`;
     const wa = el('a', 'btn btn-volt lf-go'); wa.href = waLink(msg); wa.target = '_blank'; wa.rel = 'noopener';
     wa.innerHTML = '<svg><use href="#i-wa"/></svg>'; wa.append('Falar no WhatsApp');
     const compacto = () => el('p', 'lf-note', 'Para contas menores, temos sistemas compactos e parcelamento no cartão.');
