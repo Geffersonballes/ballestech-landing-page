@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sua proposta de energia solar · Balles Tech</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F9FE; --bg-2:#EAF1FB; --card:#FFFFFF; --line:rgba(0,41,125,.10); --navy:#00297D; --navy-2:#061A45; --accent:#0062C9;
+  --ink:#0B1A36; --muted:#4A5B78; --volt:#FFC21A; --volt-2:#FFCD3F; --volt-ink:#1A1300; --blue:#008CEF;
+  --f-title:'Sora',system-ui,sans-serif; --f-text:'Inter',system-ui,sans-serif; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f-text);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-title);line-height:1.12;letter-spacing:-.02em}
+em{font-style:italic;color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:18px 0}
+header img{height:46px;width:auto;display:block}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:26px;padding:26px 22px 24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,140,239,.45),transparent 70%)}
+.hero .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#B9D3FF;margin-bottom:10px}
+.hero h1{font-size:clamp(24px,6vw,32px);margin-bottom:6px}
+.hero p{color:#C9D6EE;font-size:15px}
+.eco{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.eco div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.eco span{display:block;font-size:12px;color:#B9D3FF}
+.eco b{font-family:var(--f-title);font-size:clamp(20px,5.4vw,26px);color:var(--volt);white-space:nowrap}
+.eco .big{grid-column:1/-1}
+.eco .big b{font-size:clamp(30px,9vw,42px)}
+section{margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px -18px rgba(0,41,125,.35)}
+.card h2{font-size:19px;margin-bottom:12px}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted)}
+.row b{text-align:right}
+.pay{display:grid;gap:10px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#FAFCFF}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.opt b{font-family:var(--f-title);font-size:21px}
+.opt.main{border-color:var(--accent);background:#F1F7FF}
+ul.inc{list-style:none;display:grid;gap:9px}
+ul.inc li{display:flex;gap:10px;font-size:15px}
+ul.inc li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:var(--bg-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230062C9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/12px no-repeat;margin-top:2px}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.obs{white-space:pre-line;font-size:15px;color:var(--ink)}
+.cta{position:sticky;bottom:0;padding:14px 0 18px;background:linear-gradient(transparent,var(--bg) 30%);margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 20px;border-radius:999px;font-weight:700;font-family:var(--f-title);font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.btn-volt{background:var(--volt);color:var(--volt-ink);box-shadow:0 12px 28px -12px rgba(255,194,26,.7)}
+.btn-volt:hover{background:var(--volt-2)}
+.btn-ghost{background:transparent;color:var(--navy);padding:10px 20px;font-size:14px;margin-top:4px}
+.btn svg{width:20px;height:20px}
+.state{text-align:center;padding:60px 10px}
+.state h1{font-size:24px;margin-bottom:10px}
+.state p{color:var(--muted)}
+.demo{background:#FFF4D6;color:#5A4300;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="../img/logo-colorida.webp" alt="Balles Tech Energia" width="140" height="34"></header>
+
+  <div id="carregando" class="state"><p>Carregando sua proposta…</p></div>
+  <div id="erro" class="state" hidden>
+    <h1>Não encontramos esta proposta</h1>
+    <p>O link pode ter vencido ou estar incompleto. Fale com a gente no WhatsApp que enviamos de novo.</p>
+    <div class="cta"><a class="btn btn-volt" id="waErro" href="https://wa.me/556596401269" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+  </div>
+
+  <main id="prop" hidden>
+    <div class="demo" id="demo" hidden>Exemplo de proposta, com números fictícios.</div>
+    <div class="hero">
+      <span class="tag">Proposta de energia solar</span>
+      <h1 id="pTitulo">Sua proposta</h1>
+      <p id="pSub">Estudo feito para a sua conta de luz.</p>
+      <div class="eco">
+        <div class="big"><span>Economia estimada por ano</span><b id="eAno">-</b></div>
+        <div><span>Por mês</span><b id="eMes">-</b></div>
+        <div><span>Se paga em</span><b id="ePay">-</b></div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Seu sistema</h2>
+      <div class="rows" id="sistema"></div>
+    </section>
+
+    <section class="card">
+      <h2>Formas de pagamento</h2>
+      <div class="pay" id="pagamento"></div>
+    </section>
+
+    <section class="card">
+      <h2>O que está incluso</h2>
+      <ul class="inc">
+        <li>Projeto, homologação na Energisa e instalação completa</li>
+        <li>Monitoramento com relatório mensal por 12 meses (geração, consumo e economia)</li>
+        <li>2 limpezas das placas nos primeiros 12 meses</li>
+        <li>Suporte pós-venda aqui na região</li>
+        <li>Garantia de até 25 anos nas placas e até 10 anos no inversor</li>
+      </ul>
+      <p class="obs" id="obs" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>+300 projetos instalados na região</h2>
+      <div class="pics">
+        <img src="../img/projeto1.webp" alt="Instalação de energia solar feita pela Balles Tech" loading="lazy">
+        <img src="../img/projeto4.webp" alt="Instalação de energia solar feita pela Balles Tech" loading="lazy">
+        <img src="../img/projeto9.webp" alt="Instalação de energia solar feita pela Balles Tech" loading="lazy">
+      </div>
+      <p class="note">Valores de economia e retorno são <b>estimativas</b>, calculadas com a irradiação solar de Mato Grosso e as regras da Lei 14.300. A conta não zera: continuam a taxa mínima da Energisa, a iluminação pública e parte da tarifa de rede. <span id="validade"></span></p>
+    </section>
+
+    <div class="cta">
+      <a class="btn btn-volt" id="waFechar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Quero fechar</a>
+      <a class="btn btn-ghost" id="waDuvida" href="#" target="_blank" rel="noopener">Tenho uma dúvida</a>
+    </div>
+  </main>
+
+  <footer>Balles Tech Energia · Sapezal/MT · (65) 9640-1269</footer>
+</div>
+<script>
+(() => {
+  const API = 'https://n8n.ballestech.com.br/webhook/proposta?t=';
+  const $ = id => document.getElementById(id);
+  const brl = v => v == null || v === '' ? null : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: Number(v) % 1 ? 2 : 0 });
+  const num = (v, s = '') => v == null || v === '' ? null : Number(v).toLocaleString('pt-BR') + s;
+  const data = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('pt-BR') : null;
+  const wa = (fone, msg) => `https://wa.me/${fone}?text=${encodeURIComponent(msg)}`;
+  const exemplo = { 'Cliente': 'Cliente Exemplo', 'Cidade': 'Sapezal', 'Consumo kWh/mês': 640, 'Potência kWp': 5.58, 'Nº de painéis': 9, 'Painel (W)': 620,
+    'Inversor': '6 kW', 'Geração kWh/mês': 700, 'Conta hoje R$/mês': 650, 'Economia R$/mês': 608, 'Valor à vista': 13596, 'Parcela 21x': 815.81,
+    'Parcela financiamento': 305.72, 'Nº de parcelas financiamento': 60, 'Carência (dias)': 120, 'Payback (anos)': 1.9, 'Válida até': null,
+    'Observações para o cliente': '', whatsapp: '556596401269' };
+
+  function mostrar(p, demo) {
+    const nome = (p['Cliente'] || '').split(/\s+/)[0];
+    $('pTitulo').innerHTML = nome ? `${nome.replace(/[<>&]/g, '')}, sua conta de luz pode <em style="color:#FFC21A">cair muito</em>` : 'Sua proposta de energia solar';
+    $('pSub').textContent = [p['Cidade'], p['Conta hoje R$/mês'] ? `conta atual de cerca de ${brl(p['Conta hoje R$/mês'])} por mês` : ''].filter(Boolean).join(' · ') || 'Estudo feito para a sua conta de luz.';
+    const eco = Number(p['Economia R$/mês'] || 0);
+    $('eAno').textContent = eco ? brl(Math.round(eco * 12)) : '-';
+    $('eMes').textContent = eco ? brl(eco) : '-';
+    $('ePay').textContent = p['Payback (anos)'] ? `${String(p['Payback (anos)']).replace('.', ',')} anos` : '-';
+    const linhas = [['Potência', num(p['Potência kWp'], ' kWp')], ['Placas', p['Nº de painéis'] ? `${p['Nº de painéis']}${p['Painel (W)'] ? ' de ' + p['Painel (W)'] + ' W' : ''}` : null],
+      ['Inversor', p['Inversor']], ['Geração estimada', num(p['Geração kWh/mês'], ' kWh/mês')], ['Seu consumo', num(p['Consumo kWh/mês'], ' kWh/mês')]];
+    $('sistema').replaceChildren(...linhas.filter(l => l[1]).map(([k, v]) => { const d = document.createElement('div'); d.className = 'row';
+      const a = document.createElement('span'); a.textContent = k; const b = document.createElement('b'); b.textContent = v; d.append(a, b); return d; }));
+    const opts = [];
+    if (p['Valor à vista']) opts.push(['À vista', brl(p['Valor à vista']), true]);
+    if (p['Parcela 21x']) opts.push(['No cartão em até 21x', `21x de ${brl(p['Parcela 21x'])}`]);
+    if (p['Parcela financiamento']) opts.push([`Financiado${p['Carência (dias)'] ? `, 1ª parcela só depois de ${p['Carência (dias)']} dias` : ''}`,
+      `${p['Nº de parcelas financiamento'] ? p['Nº de parcelas financiamento'] + 'x de ' : ''}${brl(p['Parcela financiamento'])}`]);
+    $('pagamento').replaceChildren(...opts.map(([t, v, main]) => { const d = document.createElement('div'); d.className = 'opt' + (main ? ' main' : '');
+      const s = document.createElement('small'); s.textContent = t; const b = document.createElement('b'); b.textContent = v; d.append(s, b); return d; }));
+    if (p['Observações para o cliente']) { $('obs').textContent = p['Observações para o cliente']; $('obs').hidden = false; }
+    if (p['Válida até']) $('validade').textContent = `Proposta válida até ${data(p['Válida até'])}.`;
+    const fone = p.whatsapp || '556596401269';
+    $('waFechar').href = wa(fone, `Oi! Sou ${p['Cliente'] || ''} e vi a proposta de energia solar. Quero fechar, qual o próximo passo?`);
+    $('waDuvida').href = wa(fone, `Oi! Sou ${p['Cliente'] || ''}, vi a proposta de energia solar e fiquei com uma dúvida:`);
+    $('demo').hidden = !demo;
+    $('carregando').hidden = true; $('prop').hidden = false;
+  }
+  function erro() { $('carregando').hidden = true; $('erro').hidden = false; }
+
+  const token = decodeURIComponent(location.hash.slice(1));
+  if (token === 'exemplo') return mostrar(exemplo, true);
+  if (!/^[a-f0-9]{32}$/.test(token)) return erro();
+  fetch(API + token, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject())
+    .then(j => j && j.ok ? mostrar(j.proposta, false) : erro()).catch(erro);
+})();
+</script>
+</body>
+</html>
