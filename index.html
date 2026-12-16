@@ -613,7 +613,11 @@ const CONFIG = {
   bateriaKwh: 10,             // capacidade usada no diagrama
   crmUrl: "https://n8n.ballestech.com.br/webhook/lead-landing",   // automação (n8n) que grava no CRM. Vazio = modo prévia, não envia
   cliente: "ballestech",      // nome do cliente na automação
-  pixelId: ""                  // ID do Pixel da Meta (vazio = não carrega)
+  pixelId: "",                 // ID do Pixel da Meta (vazio = não carrega)
+  googleAds: {                 // Tag do Google Ads (id vazio = não carrega)
+    id: "",                    // ex.: "AW-123456789"
+    conversoes: { whatsapp: "", formulario: "", kit: "" }   // rótulos de conversão (parte depois da barra)
+  }
 };
 /* ===================================== */
 
@@ -622,7 +626,15 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 document.querySelectorAll('.js-wa').forEach(a => { a.href = waLink(a.dataset.msg || 'Olá! Vim pelo site da Balles Tech.'); a.target = '_blank'; a.rel = 'noopener'; });
-document.querySelectorAll('[data-evt="kit_download"]').forEach(a => a.addEventListener('click', () => { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'kit_download'}); if (window.fbq) fbq('trackCustom', 'KitDownload'); }));
+/* Medição: um só lugar manda o evento para Meta e Google Ads */
+function medir(tipo, extra){
+  window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({event: tipo}, extra || {}));
+  if (window.fbq) { if (tipo === 'kit_download') fbq('trackCustom', 'KitDownload'); else if (tipo === 'whatsapp') fbq('track', 'Contact'); else if (tipo === 'form_lead') fbq('track', 'Lead', {content_category: (extra || {}).temperatura}); }
+  const g = CONFIG.googleAds, rot = g.conversoes[{kit_download:'kit', whatsapp:'whatsapp', form_lead:'formulario'}[tipo]];
+  if (window.gtag && g.id && rot) gtag('event', 'conversion', {send_to: g.id + '/' + rot});
+}
+/* Todo link de WhatsApp conta como contato; o do Kit conta como Kit */
+document.addEventListener('click', e => { const a = e.target.closest('a[href*="wa.me/"]'); if (!a) return; medir(a.dataset.evt === 'kit_download' ? 'kit_download' : 'whatsapp'); });
 
 const hdr = $('hdr');
 const onScroll = () => hdr.classList.toggle('solid', scrollY > 24);
@@ -767,6 +779,12 @@ if (CONFIG.pixelId) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', CONFIG.pixelId); fbq('track', 'PageView');
 }
+/* Google Ads: só carrega se CONFIG.googleAds.id estiver preenchido */
+if (CONFIG.googleAds.id) {
+  const t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.googleAds.id; document.head.appendChild(t);
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', CONFIG.googleAds.id);
+}
 
 /* ---------- Formulário de leads (estudo gratuito) ---------- */
 (function(){
@@ -839,10 +857,7 @@ if (CONFIG.pixelId) {
   }
 
   function rastrear(){
-    const t = temperatura();
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event:'form_lead', temperatura:t});
-    if (window.fbq) fbq('track', 'Lead', {content_category: t});
+    medir('form_lead', {temperatura: temperatura()});
   }
 
   /* Helpers de tela */
