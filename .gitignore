@@ -1,0 +1,2 @@
+# Arquivos pagos NUNCA no repositório (ele é público): ficam só na VPS em /opt/viaorante/arquivos-solar/ e o publicar-solar.sh copia
+kit/g-*.pdf
