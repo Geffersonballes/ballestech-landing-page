@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /kit/
 Sitemap: https://ballestech.com.br/sitemap.xml
